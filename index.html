@@ -638,7 +638,7 @@ document.querySelectorAll('.controls button[data-mode]').forEach(btn =>
   }));
 
 function loadNewModels(bust) {
-  fetch('data/new_models.json' + (bust ? '?t=' + Date.now() : ''))
+  fetch('data/new_models.json?t=' + Date.now())
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       const el = document.getElementById('newmodels');
@@ -652,7 +652,7 @@ function loadNewModels(bust) {
 }
 
 function loadPrices(bust) {
-  fetch('data/prices.json' + (bust ? '?t=' + Date.now() : ''))
+  fetch('data/prices.json?t=' + Date.now())
     .then(r => r.json())
     .then(d => {
       DATA = d;
@@ -724,7 +724,7 @@ function loadHist() {
 loadNewModels(false);
 loadHist();
 
-fetch('data/prices.json')
+fetch('data/prices.json?t=' + Date.now())
   .then(r => r.json())
   .then(d => {
     DATA = d;
