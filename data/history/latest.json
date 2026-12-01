@@ -3,7 +3,7 @@
   "exchange": {
     "usdToCny": 7.2
   },
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-12-01",
   "vendors": [
     {
       "id": "openai",
@@ -11,6 +11,32 @@
       "region": "intl",
       "source": "https://platform.openai.com/docs/pricing",
       "models": [
+        {
+          "name": "GPT-6.2 Astra",
+          "input": 8,
+          "cachedInput": 0.4,
+          "output": 40,
+          "aa": 86,
+          "ctx": 1050000,
+          "verified": true,
+          "features": "新旗舰(全球AA榜第一):最难专业工作、文档与长程Agent;OpenAI称首个达到AI自我提升High门槛的对外模型",
+          "note": "Fast 2倍;Ultrafast 3倍促销至2027-02-28(之后6倍);Batch五折;缓存写30m $10/12h $20;取代 GPT-6 Astra 旗舰位",
+          "released": "2026-11-17",
+          "releasedSource": "官方公告"
+        },
+        {
+          "name": "GPT-6.2 Sol",
+          "input": 2,
+          "cachedInput": 0.1,
+          "output": 10,
+          "aa": 85,
+          "ctx": 1050000,
+          "verified": true,
+          "features": "日常编码与写作主力,AA榜第二,与 6.1 Sol 同价但智能大幅提升",
+          "note": "Batch $1/$5;Ultrafast 3倍促销至2027-02-28;缓存写30m $2.50/12h $5;取代 GPT-6.1 Sol",
+          "released": "2026-11-17",
+          "releasedSource": "官方公告"
+        },
         {
           "name": "GPT-6.1 Sol",
           "input": 2,
@@ -21,7 +47,7 @@
           "verified": true,
           "released": "2026-09-29",
           "features": "GPT-6 Sol 的升级版,缓存输入价直接砍半($0.20→$0.10),1M 上下文",
-          "note": "缓存 $0.10 为标准价;促销至少持续到 2026-11-21;发布约 7 天后即实质取代 GPT-6 Sol"
+          "note": "缓存 $0.10 为标准价;促销至少持续到 2026-11-21;发布约 7 天后即实质取代 GPT-6 Sol;★2026-12-01 被 GPT-6.2 Sol 同价取代"
         },
         {
           "name": "GPT-6.1 Terra",
@@ -57,7 +83,7 @@
           "ctx": 1050000,
           "verified": true,
           "features": "2026-09-03 发布,目前最高能力档,ChatGPT 中以 GPT-6 Pro 名义提供给付费用户",
-          "note": "长上下文 >272K:输入$20/缓存$2/输出$75;无限时促销；2026-09-03 发布;release 字段用于「发布 30 天内」的新模型标记",
+          "note": "长上下文 >272K:输入$20/缓存$2/输出$75;无限时促销；2026-09-03 发布;release 字段用于「发布 30 天内」的新模型标记;★2026-12-01 被更低价的 GPT-6.2 Astra($8/$40)取代旗舰位",
           "released": "2026-09-03"
         },
         {
@@ -329,41 +355,54 @@
       "models": [
         {
           "name": "Gemini 4 Carbon",
-          "input": 2,
-          "cachedInput": 0.1,
-          "output": 10,
+          "input": 4,
+          "cachedInput": 0.2,
+          "output": 20,
           "aa": 60,
           "ctx": 1000000,
           "verified": true,
           "features": "Google 当前旗舰:复杂软件工程、数学科学求解、高准确性自主多步 Agent、长解码至 1M",
-          "note": "促销价至 2026-11-30,之后 $4/$0.20/$20;免费层不可用;思考 tokens 计费",
+          "note": "促销价至 2026-11-30,之后 $4/$0.20/$20;免费层不可用;思考 tokens 计费;★2026-12-01 促销价($2/$0.10/$10)到期,调至 $4/$0.20/$20",
           "released": "2026-10-28",
           "releasedSource": "官方博客+AA 模型页"
         },
         {
+          "name": "Gemini 4 Neon",
+          "input": 3,
+          "cachedInput": 0.15,
+          "output": 15,
+          "aa": 61,
+          "ctx": 1048576,
+          "verified": true,
+          "features": "Gemini 4 中档(介于 Carbon 与 Hydrogen):比 Carbon 快约3倍、约60%成本,面向复杂编码与知识工作",
+          "note": "官方模型页定价(无促销窗口);隐式缓存;免费层不可用",
+          "released": "2026-11-18",
+          "releasedSource": "官方博客"
+        },
+        {
           "name": "Gemini 4 Hydrogen",
-          "input": 0.75,
-          "cachedInput": 0.0375,
-          "output": 3.75,
+          "input": 1.5,
+          "cachedInput": 0.075,
+          "output": 7.5,
           "aa": 54,
           "ctx": 1000000,
           "verified": true,
           "features": "高速廉价档(承接 Gemini 3.8 Flash 定位),1M 上下文,长解码 1M",
-          "note": "促销价至 2026-12-31,之后 $1.50/$0.15/$7.50",
+          "note": "★2026-12-01 勘误:上轮误将相邻 Gemini 3.8 Flash 价格段记为本模型促销价($0.75/$3.75);官方模型页确认实价 $1.50/$0.075/$7.50,无促销窗口",
           "released": "2026-11-12",
           "releasedSource": "AA 模型页"
         },
         {
           "name": "Gemini 4 Argon",
-          "input": 2,
-          "cachedInput": 0.1,
-          "output": 10,
+          "input": 4,
+          "cachedInput": 0.2,
+          "output": 20,
           "aa": 53,
           "ctx": 1000000,
           "verified": true,
           "released": "2026-09-30",
           "features": "Gemini 4 系列首个文本模型,定位前沿推理(编码/数学科学/自主 Agent/网络防御),支持 1M token 长输出",
-          "note": "促销价截止 2026-11-30,之后 $4/$0.20/$20;2026-10-13 在 Gemini API 与 Google Cloud GA"
+          "note": "促销价截止 2026-11-30,之后 $4/$0.20/$20;2026-10-13 在 Gemini API 与 Google Cloud GA;★2026-12-01 促销价($2/$0.10/$10)到期,调至 $4/$0.20/$20"
         },
         {
           "name": "Gemini 3.8 Flash",
@@ -694,6 +733,19 @@
       "currency": "CNY",
       "models": [
         {
+          "name": "Qwen4-Max",
+          "input": 10,
+          "cachedInput": null,
+          "output": 30,
+          "aa": null,
+          "ctx": 1000000,
+          "verified": true,
+          "features": "Qwen4 代首款旗舰:2.4T 总参/71B 激活,多模态(图片/视频理解)+深度思考,面向编程/办公/前端/复杂Agent",
+          "note": "官方定价页确认(国内);上下文缓存享折扣(命中约按输入10%);Batch 半价;国际站(QwenCloud)$1.50/$4.50",
+          "released": "2026-11-16",
+          "releasedSource": "官方发布"
+        },
+        {
           "name": "qwen3.8-max",
           "input": 12,
           "cachedInput": null,
@@ -849,6 +901,19 @@
       "source": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
       "currency": "CNY",
       "models": [
+        {
+          "name": "ERNIE-5.5-Flash",
+          "input": 1,
+          "cachedInput": 0.1,
+          "output": 4,
+          "aa": null,
+          "ctx": 1000000,
+          "verified": true,
+          "features": "文心 5.5 系列轻量档:编程/Agent/知识工作/深度研究优化,1M 上下文,Apache 2.0 开源",
+          "note": "千帆官方定价页:高峰(8:00-22:00)活动价 ¥1/¥0.1/¥4(原价¥2/¥0.2/¥8);闲时(22:00-8:00)减半 ¥0.5/¥0.05/¥2;Preview 版同价",
+          "released": "2026-11-24",
+          "releasedSource": "官方开源公告"
+        },
         {
           "name": "ERNIE-5.1",
           "input": 4,
