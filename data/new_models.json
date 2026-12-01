@@ -1,55 +1,6 @@
 {
   "checkedAt": "2026-12-01",
-  "newModels": [
-    {
-      "vendor": "阿里巴巴",
-      "vendorId": "qwen",
-      "name": "qwen4-max",
-      "source": "https://help.aliyun.com/zh/model-studio/model-pricing"
-    },
-    {
-      "vendor": "百度",
-      "vendorId": "ernie",
-      "name": "ernie-5.5-flash",
-      "source": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
-    },
-    {
-      "vendor": "百度",
-      "vendorId": "ernie",
-      "name": "ernie-5.5-flash-preview",
-      "source": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
-    },
-    {
-      "vendor": "字节跳动",
-      "vendorId": "doubao",
-      "name": "doubao-seed3d-2.0",
-      "source": "https://www.volcengine.com/docs/82379/1099320"
-    },
-    {
-      "vendor": "字节跳动",
-      "vendorId": "doubao",
-      "name": "doubao-seedream-4-0",
-      "source": "https://www.volcengine.com/docs/82379/1099320"
-    },
-    {
-      "vendor": "字节跳动",
-      "vendorId": "doubao",
-      "name": "doubao-seedream-5-0-flash",
-      "source": "https://www.volcengine.com/docs/82379/1099320"
-    },
-    {
-      "vendor": "字节跳动",
-      "vendorId": "doubao",
-      "name": "doubao-seedream-5-0-pro",
-      "source": "https://www.volcengine.com/docs/82379/1099320"
-    },
-    {
-      "vendor": "字节跳动",
-      "vendorId": "doubao",
-      "name": "doubao-seedream-5-5",
-      "source": "https://www.volcengine.com/docs/82379/1099320"
-    }
-  ],
+  "newModels": [],
   "errors": [
     {
       "vendor": "OpenAI",

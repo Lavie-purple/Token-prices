@@ -72,6 +72,12 @@ def normalize(name: str) -> str:
     return re.sub(r"[\s\-_.]", "", name.lower())
 
 
+# 非 LLM 模型族:图片生成/3D/语音/向量等按 token 计价站不收录的候选,直接排除
+NON_LLM_RE = re.compile(
+    r"(seedream|seed3d|imagine|image|tts|asr|transcribe|translate|whisper|"
+    r"voice|realtime|embed|rerank|ocr|3d)", re.IGNORECASE)
+
+
 def version_of(name: str) -> float:
     """取名称中的第一个数字作为版本号,如 gpt-4.1 -> 4.1,claude opus 4.5 -> 4.5"""
     m = re.search(r"(\d+(?:\.\d+)?)", name)
@@ -117,6 +123,8 @@ def main():
                 continue
             if version_of(raw) <= known_max_ver:
                 continue  # 版本号不高于已收录最新版,视为旧型号
+            if NON_LLM_RE.search(raw):
+                continue  # 图片生成/3D/语音/向量等非 LLM,不收录
             found.add(raw.lower())
         for name in sorted(found)[:15]:
             result["newModels"].append({
