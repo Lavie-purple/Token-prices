@@ -37,6 +37,8 @@
   .controls button.active { border-color: var(--accent); color: var(--accent); }
   table { width: 100%; border-collapse: collapse; background: var(--card);
     border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 14px; }
+  /* 屏幕窄于表格最小宽度时(平板竖屏、未最大化的窗口)只在表格内横向滚动,不让整页左右晃 */
+  .tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
   th { background: #1c2129; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap; }
   th:hover { color: var(--accent); }
@@ -147,6 +149,7 @@
     
   </div>
 
+  <div class="tblwrap">
   <table id="tbl">
     <thead>
       <tr>
@@ -165,6 +168,7 @@
     </thead>
     <tbody id="tbody"></tbody>
   </table>
+  </div>
 
   <div id="calbox" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
@@ -384,7 +388,7 @@ function calcCost() {
   const shown = results.slice(0, 15);
   const maxC = Math.max(...shown.map(x => x.cost), 1);
   document.getElementById('calout').innerHTML = results.length ? `
-    <table style="font-size:13px">
+    <div class="tblwrap"><table style="font-size:13px">
       <thead><tr><th>#</th><th>厂商</th><th>模型</th><th>AA</th><th style="text-align:right">预估月费用</th>${sortBy === 'value' ? '<th style="text-align:right">AA/¥</th>' : ''}<th style="width:26%">相对价格</th></tr></thead>
       <tbody>${shown.map((x, i) => `
         <tr${x === cheapest ? ' style="background:#3fb95018"' : ''}>
@@ -396,7 +400,7 @@ function calcCost() {
           ${sortBy === 'value' ? `<td class="num" style="text-align:right">${(x.m.aa / x.cost).toFixed(3)}</td>` : ''}
           <td><div style="background:#30363d;border-radius:4px;height:10px"><div style="background:${x === cheapest ? '#3fb950' : '#58a6ff'};border-radius:4px;height:10px;width:${Math.max(2, x.cost / maxC * 100)}%"></div></div></td>
         </tr>`).join('')}</tbody>
-    </table>
+    </table></div>
     <p class="note" style="margin-top:6px">共 ${results.length} 个模型参与计算,按当前所选排序显示前 15 名;🥇 为月费用最低的模型;† 表示该模型无缓存价、缓存部分按输入价计算。费用为标准档单价估算,不含 Batch 折扣、峰谷价与阶梯定价。</p>`
     : '<p class="note" style="margin-top:6px">当前没有可计算的模型(需同时有输入价和输出价)。</p>';
 }
