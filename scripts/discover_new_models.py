@@ -43,6 +43,7 @@ if os.environ.get('HTTP_PROXY') or os.environ.get('HTTPS_PROXY'):
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "prices.json"
+RETIRED_FILE = ROOT / "data" / "retired.json"
 NEW_FILE = ROOT / "data" / "new_models.json"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (token-price-tracker/1.0)"}
@@ -72,10 +73,10 @@ def normalize(name: str) -> str:
     return re.sub(r"[\s\-_.]", "", name.lower())
 
 
-# 非 LLM 模型族:图片生成/3D/语音/向量等按 token 计价站不收录的候选,直接排除
+# 非 LLM 模型族:图片/视频/3D 生成、语音、向量等按 token 计价站不收录的候选,直接排除
 NON_LLM_RE = re.compile(
-    r"(seedream|seed3d|imagine|image|tts|asr|transcribe|translate|whisper|"
-    r"voice|realtime|embed|rerank|ocr|3d)", re.IGNORECASE)
+    r"(seedream|seedance|seed3d|imagine|image|video|tts|asr|transcribe|translate|"
+    r"whisper|voice|speech|music|audio|realtime|embed|rerank|ocr|3d)", re.IGNORECASE)
 
 
 def version_of(name: str) -> float:
@@ -95,6 +96,9 @@ def main():
     # CI 环境下默认只跑国内厂商(无需代理)，传 --all 可跑全部
     only_cn = '--all' not in sys.argv and not os.environ.get('RUN_ALL_VENDORS')
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    # 已下线归档的模型同样算「已收录」:它们仍可能出现在官方页的下线名单里,
+    # 不排除的话会被反复报成疑似新模型
+    retired = json.loads(RETIRED_FILE.read_text(encoding="utf-8")).get("models", []) if RETIRED_FILE.exists() else []
     result = {"checkedAt": date.today().isoformat(), "newModels": [], "errors": []}
 
     for vendor in data["vendors"]:
@@ -107,9 +111,11 @@ def main():
         pat = PATTERNS.get(vid)
         if not pat:
             continue
-        known = {normalize(m["name"]) for m in vendor["models"]}
+        retired_names = [r["name"] for r in retired if r.get("vendorId") == vid]
+        known = {normalize(m["name"]) for m in vendor["models"]} | {normalize(n) for n in retired_names}
         # 只报告版本号高于已收录最新版的名称,过滤掉定价页上的历史旧型号
-        known_max_ver = max((version_of(m["name"]) for m in vendor["models"]), default=-1.0)
+        known_max_ver = max((version_of(n) for n in [m["name"] for m in vendor["models"]] + retired_names),
+                            default=-1.0)
         try:
             html = fetch(vendor["source"])
         except Exception as e:

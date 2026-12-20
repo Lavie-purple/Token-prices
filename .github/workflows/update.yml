@@ -11,15 +11,17 @@ jobs:
   discover:
     runs-on: ubuntu-latest
     env:
-      HTTP_PROXY: ${{ secrets.HTTP_PROXY }}
-      HTTPS_PROXY: ${{ secrets.HTTPS_PROXY }}
-      NO_PROXY: github.com,*.github.com,api.github.com,*.raw.githubusercontent.com
+      # 不要在这里注入 HTTP_PROXY/HTTPS_PROXY:仓库 Secrets 里残留的是 2026-09-19 已拆除的隧道地址,
+      # 注入后国内厂商页面 100% 抓取失败(09-19 ~ 12-19 连续 92 天),巡检变成空转。
+      # 国际厂商需要代理时在本地跑 --all 再 push。
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: 运行下线检测(对照官方页面,自动移除已下线模型)
+        run: python scripts/check_retired.py
       - name: 运行新模型发现脚本
         run: python scripts/discover_new_models.py
       - name: 运行价格更新脚本(抓快照+归档历史)
@@ -30,5 +32,11 @@ jobs:
           git config user.email "actions@github.com"
           git add data/ cache/ || true
           git diff --cached --quiet && echo "无变更" && exit 0
-          git commit -m "chore: 每日价格巡检 $(date +%F)"
+          MSG="chore: 每日价格巡检 $(date +%F)"
+          REMOVED=$(python -c "import json;d=json.load(open('data/retired_check.json',encoding='utf-8'));print('、'.join(m['vendor']+' '+m['name'] for m in d.get('removed',[])))")
+          if [ -n "$REMOVED" ]; then MSG="$MSG;下线移除: $REMOVED"; fi
+          git commit -m "$MSG"
           git push
+      - name: 巡检健康检查(国内页面大面积抓取失败则标红,避免"绿灯空转")
+        run: |
+          python -c "import json,sys;d=json.load(open('data/retired_check.json',encoding='utf-8'));n=len(d.get('fetchFailed',[]));print('成功对照 %d 家,抓取失败 %d 家: %s' % (len(d['checked']), n, '、'.join(d.get('fetchFailed',[]))));sys.exit(1 if n>=3 else 0)"

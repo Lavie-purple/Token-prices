@@ -51,6 +51,7 @@
   .badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
   .badge.unverified { background: #d2992222; color: var(--amber); border: 1px solid #d2992255; }
   .badge.verified { background: #3fb95022; color: var(--green); border: 1px solid #3fb95055; }
+  .badge.retiring { background: #f851491c; color: #f47067; border: 1px solid #f8514959; }
   /* 新模型标记(发布 30 天内) */
   .newtag {
     display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px;
@@ -193,7 +194,7 @@
 
 
   <footer>
-    <p>提示:所有价格统一为 ¥/百万 tokens,国际厂商价格按汇率 <span id="rate"></span> 换算,以 <a id="srcLink" href="#">官方定价页</a> 为准。标记「待核验」的价格来自初始录入,可能已过期。橙色带 * 的价格为<span style="color:#d29922">最近一次历史数据</span>(当前未查到官方价格时的回退显示),图中以半透明虚线点表示。</p>
+    <p>提示:所有价格统一为 ¥/百万 tokens,国际厂商价格按汇率 <span id="rate"></span> 换算,以 <a id="srcLink" href="#">官方定价页</a> 为准。标记「待核验」的价格来自初始录入,可能已过期。橙色带 * 的价格为<span style="color:#d29922">最近一次历史数据</span>(当前未查到官方价格时的回退显示),图中以半透明虚线点表示。已下线的模型不显示:每日巡检对照官方页面自动移除,官方已公布关停日期的在状态列标出,到期自动隐藏。</p>
   </footer>
 </div>
 
@@ -226,6 +227,19 @@ const newTag = () => {
   el.title = '发布 30 天内的新模型';
   return el.outerHTML;
 };
+
+// 下线模型不再显示:retireDate 为官方公布的关停日期,到期即隐藏(无需改数据),未到期的在状态列标出
+const todayISO = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const isRetired = m => !!(m && m.retireDate && m.retireDate <= todayISO());
+const pruneRetired = d => {
+  for (const v of d.vendors || []) v.models = (v.models || []).filter(m => !isRetired(m));
+  return d;
+};
+const retireTag = m => '<span class="badge retiring" title="官方已公布关停日期 ' + m.retireDate
+      + ',到期后自动从列表移除;' + (m.verified ? '价格已核验' : '价格待核验') + '">' + m.retireDate + ' 下线</span>';
 
 function fmtCtx(v) {
   if (v == null) return '<span class="null">—</span>';
@@ -299,8 +313,8 @@ function render() {
       <td class="num" data-label="缓存命中输入:">${m.cachedInput != null ? fmt(m.cachedInput, v.currency) : fmtHist(m, 'cached', v.currency)}</td>
       <td class="num" data-label="缓存未命中输入:">${m.input != null ? fmt(m.input, v.currency) : fmtHist(m, 'input', v.currency)}</td>
       <td class="num" data-label="输出价:">${m.output != null ? fmt(m.output, v.currency) : fmtHist(m, 'output', v.currency)}</td>
-      <td data-label="状态:">${m.verified
-        ? '<span class="badge verified">已核验</span>'
+      <td data-label="状态:">${m.retireDate ? retireTag(m)
+        : m.verified ? '<span class="badge verified">已核验</span>'
         : '<span class="badge unverified">待核验</span>'}</td>
       <td class="hide-sm" data-label=""><a href="${v.source}" target="_blank" rel="noopener" style="color:var(--accent);white-space:nowrap">官方定价 ↗</a></td>
       <td class="note hide-sm" style="color:var(--text)" data-label="特点:">${m.features || ''}</td>
@@ -637,25 +651,45 @@ document.querySelectorAll('.controls button[data-mode]').forEach(btn =>
     render();
   }));
 
-function loadNewModels(bust) {
-  fetch('data/new_models.json?t=' + Date.now())
-    .then(r => r.ok ? r.json() : null)
-    .then(d => {
-      const el = document.getElementById('newmodels');
-      if (!d || !d.newModels || !d.newModels.length) { el.style.display = 'none'; return; }
-      el.innerHTML = '<b>⚠ 发现 ' + d.newModels.length + ' 个疑似新模型</b>(' + d.checkedAt + ' 检查):'
-        + d.newModels.map(m =>
-            '<span class="tag cn">' + m.vendor + ' · ' + m.name + '</span>').join('')
-        + '<br>请运行 scripts/update_prices.py 或人工核对后录入 data/prices.json。';
-      el.style.display = 'block';
-    }).catch(() => {});
+// 顶部提醒:疑似新模型(发现脚本)+ 下线检测结果(check_retired.py),有内容才显示
+function loadNotices() {
+  const bust = '?t=' + Date.now();
+  const get = f => fetch(f + bust).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get('data/new_models.json'), get('data/retired_check.json')]).then(([nw, rc]) => {
+    const el = document.getElementById('newmodels');
+    const parts = [];
+    if (nw && nw.newModels && nw.newModels.length) {
+      parts.push('<b>⚠ 发现 ' + nw.newModels.length + ' 个疑似新模型</b>(' + nw.checkedAt + ' 检查):'
+        + nw.newModels.map(m => '<span class="tag cn">' + m.vendor + ' · ' + m.name + '</span>').join('')
+        + '<br>请运行 scripts/update_prices.py 或人工核对后录入 data/prices.json。');
+    }
+    if (rc) {
+      if (rc.removed && rc.removed.length) {
+        parts.push('<b>已自动移除 ' + rc.removed.length + ' 个下线模型</b>(' + rc.checkedAt + ' 巡检):'
+          + rc.removed.map(m => '<span class="tag">' + m.vendor + ' · ' + m.name + '</span>').join('')
+          + '<br>完整数据归档于 data/retired.json,如属误判可从归档恢复。');
+      }
+      if (rc.suspected && rc.suspected.length) {
+        parts.push('<b>疑似下线,观察中</b>:'
+          + rc.suspected.map(m => '<span class="tag">' + m.vendor + ' · ' + m.name + '</span>').join('')
+          + '<br>以上模型连续未出现在官方页面,满 3 天将自动移除。');
+      }
+      if (rc.fetchFailed && rc.fetchFailed.length >= 3) {
+        parts.push('<b>⚠ 自动巡检异常</b>(' + rc.checkedAt + '):'
+          + rc.fetchFailed.map(v => '<span class="tag">' + v + '</span>').join('')
+          + '<br>以上 ' + rc.fetchFailed.length + ' 家厂商的官方页面抓取失败,本次未做下线检测;多为巡检环境的网络/代理故障,请检查 GitHub Actions 配置。');
+      }
+    }
+    el.innerHTML = parts.join('<br>');
+    el.style.display = parts.length ? 'block' : 'none';
+  });
 }
 
-function loadPrices(bust) {
+function loadPrices() {
   fetch('data/prices.json?t=' + Date.now())
     .then(r => r.json())
     .then(d => {
-      DATA = d;
+      DATA = pruneRetired(d);
       document.getElementById('updated').textContent = d.lastUpdated;
       const rate = (d.exchange && d.exchange.usdToCny) || USD_TO_CNY;
       document.getElementById('rate').textContent = '1 USD ≈ ' + rate + ' CNY';
@@ -664,8 +698,9 @@ function loadPrices(bust) {
 }
 
 document.getElementById('refresh').addEventListener('click', () => {
-  loadPrices(true);
-  loadNewModels(true);
+  loadPrices();
+  loadHist();
+  loadNotices();
 });
 
 document.getElementById('chartFs').addEventListener('click', () => {
@@ -696,7 +731,7 @@ document.getElementById('export').addEventListener('click', () => {
       if (q && !(v.name.toLowerCase().includes(q) || m.name.toLowerCase().includes(q))) continue;
       lines.push([v.name, m.name, m.aa ?? '', m.swe ?? '', m.ctx ?? '',
         toCny(m.input, v.currency), toCny(m.cachedInput, v.currency), toCny(m.output, v.currency),
-        m.verified ? '已核验' : '待核验', v.source, m.features || '', m.note || v.note || '']
+        m.retireDate ? '将于 ' + m.retireDate + ' 下线' : m.verified ? '已核验' : '待核验', v.source, m.features || '', m.note || v.note || '']
         .map(esc).join(','));
     }
   }
@@ -709,7 +744,7 @@ document.getElementById('export').addEventListener('click', () => {
 });
 
 function loadHist() {
-  fetch('data/history/latest.json')
+  fetch('data/history/latest.json?t=' + Date.now())
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       if (!d) return;
@@ -721,13 +756,13 @@ function loadHist() {
     }).catch(() => {});
 }
 
-loadNewModels(false);
+loadNotices();
 loadHist();
 
 fetch('data/prices.json?t=' + Date.now())
   .then(r => r.json())
   .then(d => {
-    DATA = d;
+    DATA = pruneRetired(d);
     document.getElementById('updated').textContent = d.lastUpdated;
     const rate = (d.exchange && d.exchange.usdToCny) || USD_TO_CNY;
     document.getElementById('rate').textContent = '1 USD ≈ ' + rate + ' CNY';
