@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22",
+  "checkedAt": "2026-12-23",
   "newModels": [],
   "errors": [
     {
@@ -29,6 +29,10 @@
     {
       "vendor": "微软",
       "error": "跳过:国际厂商需代理"
+    },
+    {
+      "vendor": "字节跳动",
+      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     }
   ]
 }

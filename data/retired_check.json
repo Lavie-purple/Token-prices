@@ -1,12 +1,11 @@
 {
-  "checkedAt": "2026-12-22",
+  "checkedAt": "2026-12-23",
   "checked": [
     "DeepSeek",
     "阿里巴巴",
     "智谱",
     "百度",
     "MiniMax",
-    "字节跳动",
     "Kimi"
   ],
   "removed": [],
@@ -58,6 +57,10 @@
       "reason": "开放权重模型,没有「下线」概念"
     },
     {
+      "vendor": "字节跳动",
+      "reason": "抓取失败: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    },
+    {
       "vendor": "腾讯",
       "reason": "腾讯云文档为 JS 渲染,脚本抓不到价目表"
     },
@@ -66,5 +69,7 @@
       "reason": "文档站为 JS 渲染,脚本抓不到价目表"
     }
   ],
-  "fetchFailed": []
+  "fetchFailed": [
+    "字节跳动"
+  ]
 }
