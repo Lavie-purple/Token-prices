@@ -80,11 +80,11 @@
           "input": 2,
           "cachedInput": 0.2,
           "output": 10,
-          "aa": 48,
+          "aa": null,
           "ctx": 1050000,
           "verified": true,
           "features": "2026-09-22 发布的主力档(已被同价的 GPT-6.1 / 6.2 Sol 接替),1M 上下文,长上下文(>272K)输入价翻倍、输出×1.5",
-          "note": "已被 GPT-6.1 Sol 取代(缓存价减半),建议新项目用 6.1 Sol;长上下文 >272K:输入$4/缓存$0.4/输出$15;AA 48(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "已被 GPT-6.1 Sol 取代(缓存价减半),建议新项目用 6.1 Sol;长上下文 >272K:输入$4/缓存$0.4/输出$15;★2026-12-27 AA 移除:原记 48 为旧口径;AA v5.1.1 标记为 deprecated(被 GPT-6.1 Sol 取代)、当前量表无指数",
           "released": "2026-09-22"
         },
         {
@@ -150,10 +150,10 @@
           "cachedInput": 0.175,
           "output": 14,
           "features": "GPT-5 代主力,推理、指令遵循、长任务 Agent 表现均为第一梯队",
-          "note": "官方定价页确认(2026-12-27);原 gpt-5.2-chat-latest / gpt-5.2-codex 已于 2026-08-10 关停(官方弃用页);AA 43(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "官方定价页确认(2026-12-27);原 gpt-5.2-chat-latest / gpt-5.2-codex 已于 2026-08-10 关停(官方弃用页);★2026-12-27 AA 移除:原记 43 为旧口径;AA v5.1.1 标记为 deprecated(被 GPT-5.4 取代)、当前量表无指数",
           "verified": true,
           "ctx": 400000,
-          "aa": 43,
+          "aa": null,
           "swe": 80
         },
         {
@@ -162,10 +162,10 @@
           "cachedInput": 0.5,
           "output": 30,
           "features": "上一代主力档,价格 $5/$30;另有 Pro 档",
-          "note": "官方定价页确认(2026-12-27);另有 5.5-pro $30/$180;AA 56(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "官方定价页确认(2026-12-27);另有 5.5-pro $30/$180;★2026-12-27 AA 移除:原记 56 为旧口径;AA v5.1.1 标记为 deprecated(被 GPT-5.6 Sol 取代)、当前量表无指数",
           "verified": true,
           "ctx": 512000,
-          "aa": 56
+          "aa": null
         },
         {
           "name": "GPT-5.5 Pro",
@@ -186,10 +186,10 @@
           "cachedInput": 0.25,
           "output": 15,
           "features": "GPT-5.4 标准档,另有 mini / nano / pro 变体",
-          "note": "官方定价页确认(2026-12-27);mini $0.75/$4.5、nano $0.2/$1.25(mini/nano 2027-04-01 关停)、pro $30/$180;AA 53(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "官方定价页确认(2026-12-27);mini $0.75/$4.5、nano $0.2/$1.25(mini/nano 2027-04-01 关停)、pro $30/$180;★2026-12-27 AA 移除:原记 53 为旧口径;AA v5.1.1 标记为 deprecated(被 GPT-5.5 取代)、当前量表无指数",
           "verified": true,
           "ctx": 272000,
-          "aa": 53
+          "aa": null
         },
         {
           "name": "GPT-5.2 Pro",
@@ -207,11 +207,12 @@
           "cachedInput": 0.125,
           "output": 10,
           "features": "成熟稳定的上一代旗舰,生态兼容性最好,大量应用默认模型",
-          "note": "官方弃用页:已宣布弃用,2027-04-01 关停(官方替代 gpt-6.2-sol);GPT-5 已于 2026-12-11 关停,本行仅剩 5.1",
+          "note": "官方弃用页:已宣布弃用,2027-04-01 关停(官方替代 gpt-6.2-sol);GPT-5 已于 2026-12-11 关停,本行仅剩 5.1;AA:v5.1.1 口径无指数(AA 标记为被 GPT-5.2 取代)",
           "verified": true,
           "ctx": 400000,
           "retireDate": "2027-04-01",
-          "retireSource": "OpenAI 官方弃用页"
+          "retireSource": "OpenAI 官方弃用页",
+          "aa": null
         }
       ]
     },
@@ -302,9 +303,9 @@
           "cachedInput": 1,
           "output": 50,
           "features": "创意写作与超长任务见长,Agent 自主任务续航能力突出",
-          "note": "最新旗舰;Claude Mythos 5(限量)同价;Batch 半价;AA 62(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "最新旗舰;Claude Mythos 5(限量)同价;Batch 半价;★2026-12-27 AA 移除:原记 62 为旧口径;AA v5.1.1 标记为 deprecated(被 Claude Fable 5.1 取代)、当前量表无指数",
           "verified": true,
-          "aa": 62,
+          "aa": null,
           "ctx": 1000000,
           "swe": 95.0
         },
@@ -313,10 +314,10 @@
           "input": 10,
           "cachedInput": 0.25,
           "output": 50,
-          "aa": 62,
+          "aa": null,
           "ctx": 1000000,
           "features": "Fable 5 的优化版,价格和性能相同,Anthropic 官方定价页已列出",
-          "note": "缓存读取 2026-10 降 4 倍至 $0.25(输入价 2.5%);承诺至少服务到 2027-09-01;AA 62(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "缓存读取 2026-10 降 4 倍至 $0.25(输入价 2.5%);承诺至少服务到 2027-09-01;★2026-12-27 AA 移除:原记 62 为旧口径;AA v5.1.1 标记为 deprecated(被 Claude Fable 5.2 取代)、当前量表无指数",
           "verified": true,
           "released": "2026-09-01",
           "releasedSource": "官方新闻页"
@@ -327,9 +328,9 @@
           "cachedInput": 0.5,
           "output": 25,
           "features": "编码与复杂推理旗舰,Claude Code 默认,长上下文准确度高",
-          "note": "已被 Opus 5.5 以约半价($4/$20 vs $8/$40)接替旗舰位置;未单独下架;AA 63(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "已被 Opus 5.5 以约半价($4/$20 vs $8/$40)接替旗舰位置;未单独下架;★2026-12-27 AA 移除:原记 63 为旧口径;AA v5.1.1 标记为 deprecated(被 Claude Opus 5.5 取代)、当前量表无指数",
           "verified": true,
-          "aa": 63,
+          "aa": null,
           "ctx": 1000000,
           "swe": 88.6
         },
@@ -339,9 +340,9 @@
           "cachedInput": 0.2,
           "output": 10,
           "features": "均衡之选,编码/Agent/日常任务质量接近 Opus,价格仅 2/5",
-          "note": "官方状态表:Active,不早于 2027-06-30 退役;被同价的 Sonnet 5.5 替代;AA 55(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "官方状态表:Active,不早于 2027-06-30 退役;被同价的 Sonnet 5.5 替代;★2026-12-27 AA 移除:原记 55 为旧口径;AA v5.1.1 标记为 deprecated(被 Claude Sonnet 5.5 取代)、当前量表无指数",
           "verified": true,
-          "aa": 55,
+          "aa": null,
           "ctx": 1000000,
           "swe": 80.4
         },
@@ -435,9 +436,9 @@
           "cachedInput": 0.2,
           "output": 12,
           "features": "原生多模态(文本/图/音/视频),1M 上下文,多模态理解最强之一",
-          "note": "Pro 档预览版,官方未宣布关停(2026-12-27 弃用页);>200K 上下文时 $4/$0.40/$18;缓存存储另计 $4.50/百万tokens/小时;AA 48(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "Pro 档预览版,官方未宣布关停(2026-12-27 弃用页);>200K 上下文时 $4/$0.40/$18;缓存存储另计 $4.50/百万tokens/小时;★2026-12-27 AA 移除:原记 48 为旧口径;AA v5.1.1 当前量表无指数",
           "verified": true,
-          "aa": 48,
+          "aa": null,
           "ctx": 1048576,
           "swe": 80.6
         },
@@ -447,9 +448,9 @@
           "cachedInput": 0.075,
           "output": 3.75,
           "features": "上一代 Flash,能力均衡,促销期价格极低",
-          "note": "促销价至 2026-12-31,之后翻倍;AA 52(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "促销价至 2026-12-31,之后翻倍;★2026-12-27 AA 移除:原记 52 为旧口径;AA v5.1.1 标记为 deprecated(被 Gemini 3.7 Flash 取代)、当前量表无指数",
           "verified": true,
-          "aa": 52,
+          "aa": null,
           "ctx": 1048576
         },
         {
@@ -459,9 +460,9 @@
           "output": 2.5,
           "features": "Google 最便宜的 GA 文本模型,超高频调用首选",
           "verified": true,
-          "aa": 37,
+          "aa": null,
           "ctx": 1048576,
-          "note": "AA 37(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)"
+          "note": "★2026-12-27 AA 移除:原记 37 为旧口径;AA v5.1.1 当前量表无指数"
         }
       ]
     },
@@ -500,9 +501,9 @@
           "cachedInput": 0.3,
           "output": 6,
           "features": "通用能力强,输出价低,性价比旗舰",
-          "note": "长上下文 $4/$0.60/$12;AA 56(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "长上下文 $4/$0.60/$12;★2026-12-27 AA 移除:原记 56 为旧口径;AA v5.1.1 标记为 deprecated(被 Grok 4.6 取代)、当前量表无指数",
           "verified": true,
-          "aa": 56,
+          "aa": null,
           "ctx": 500000
         },
         {
@@ -511,9 +512,9 @@
           "cachedInput": 0.2,
           "output": 2.5,
           "features": "1M 超长上下文,长文档处理优势",
-          "note": "grok-4.20 各变体同价;AA 37(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "grok-4.20 各变体同价;★2026-12-27 AA 移除:原记 37 为旧口径;AA v5.1.1 标记为 deprecated(被 Grok 4.6 取代)、当前量表无指数",
           "verified": true,
-          "aa": 37,
+          "aa": null,
           "ctx": 1000000
         }
       ]
@@ -530,11 +531,11 @@
           "input": 0.7,
           "cachedInput": 0.07,
           "output": 2.1,
-          "aa": 26,
+          "aa": 24,
           "ctx": 1048576,
           "verified": true,
           "features": "Mistral 现旗舰(开放权重):约 1.05T MoE/52B 激活,1M 上下文,文本+图像输入;Medium 3.5 与 Large 3 的官方指定替代",
-          "note": "价格经官方文档站定价页确认(2026-12-27,docs.mistral.ai/inference/pricing);公开预览 2026-10-06、GA 2026-11-05(第三方报道);AA 26(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "价格经官方文档站定价页确认(2026-12-27,docs.mistral.ai/inference/pricing);公开预览 2026-10-06、GA 2026-11-05(第三方报道);★2026-12-27 AA 重定基线:原记 26(v5.0.x 口径),按 v5.1.1 改为 24(精确值 24.4,high 档)",
           "released": "2026-11-05",
           "releasedSource": "第三方报道(GA 日期)"
         },
@@ -560,11 +561,11 @@
           "input": 0.105,
           "cachedInput": 0.0125,
           "output": 0.3,
-          "aa": null,
+          "aa": 34,
           "ctx": 1048576,
           "verified": true,
           "features": "Mistral 最小档新模型(2026-12-17 发布):紧凑型开放权重 MoE,面向高吞吐、低延迟与成本敏感的推理/Agent 任务",
-          "note": "★官方文档站定价页确认(docs.mistral.ai/inference/pricing,标准档);上下文长度来自 OpenRouter 元数据",
+          "note": "★官方文档站定价页确认(docs.mistral.ai/inference/pricing,标准档);上下文长度来自 OpenRouter 元数据;AA 34(Intelligence Index v5.1.1,精确值 33.52,max 档)",
           "released": "2026-12-17",
           "releasedSource": "OpenRouter 厂商元数据(created)",
           "aliases": [
@@ -581,7 +582,7 @@
           "ctx": 131072,
           "verified": true,
           "features": "Mistral 最小的文本+视觉模型,端侧/边缘部署,成本几乎可忽略",
-          "note": "★官方文档站定价页确认(docs.mistral.ai/inference/pricing,标准档);开放权重;上下文长度来自 OpenRouter 元数据;原「Ministral 3B / NeMo」行对应的模型已退役",
+          "note": "★官方文档站定价页确认(docs.mistral.ai/inference/pricing,标准档);开放权重;上下文长度来自 OpenRouter 元数据;原「Ministral 3B / NeMo」行对应的模型已退役;AA:v5.1.1 口径无指数(AA 未评分)",
           "aliases": [
             "ministral-3-3b"
           ]
@@ -593,11 +594,11 @@
           "output": 1.5,
           "features": "旗舰里价格极低,欧洲数据合规(GDPR)友好,多语言强",
           "verified": true,
-          "aa": 16,
+          "aa": null,
           "ctx": 262144,
           "retireDate": "2027-04-30",
           "retireSource": "Mistral 官方 Models 页退役表(docs.mistral.ai/models)",
-          "note": "已弃用:2026-10-31 宣布、2027-04-30 退役,官方替代 Mistral Large 4(★2026-12-27 官方退役表确认);缓存 $0.05;Batch 半价;AA 16(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)"
+          "note": "已弃用:2026-10-31 宣布、2027-04-30 退役,官方替代 Mistral Large 4(★2026-12-27 官方退役表确认);缓存 $0.05;Batch 半价;★2026-12-27 AA 移除:原记 16 为旧口径;AA v5.1.1 标记为 deprecated(被 Mistral Large 4 取代)、当前量表无指数"
         },
         {
           "name": "Mistral Medium 3.5",
@@ -605,9 +606,9 @@
           "cachedInput": 0.15,
           "output": 7.5,
           "features": "中端新主力,能力/价格介于 Large 与 Small 之间",
-          "note": "已弃用:2026-10-31 宣布、2027-04-30 退役,官方替代 Mistral Large 4(★2026-12-27 官方退役表确认);官方价 $1.5/$7.5,缓存 $0.15;Batch 半价;AA 30(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "已弃用:2026-10-31 宣布、2027-04-30 退役,官方替代 Mistral Large 4(★2026-12-27 官方退役表确认);官方价 $1.5/$7.5,缓存 $0.15;Batch 半价;★2026-12-27 AA 移除:原记 30 为旧口径;AA v5.1.1 当前量表无指数",
           "verified": true,
-          "aa": 30,
+          "aa": null,
           "ctx": 256000,
           "released": null,
           "retireDate": "2027-04-30",
@@ -688,9 +689,9 @@
           "output": 0.5,
           "features": "小体积大能量,14B 参数在推理基准上超很多大模型,MIT 协议可商用",
           "verified": true,
-          "aa": 5,
+          "aa": null,
           "ctx": 16000,
-          "note": "AA 5(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)"
+          "note": "★2026-12-27 AA 移除:原记 5 为旧口径;AA v5.1.1 当前量表无指数"
         },
         {
           "name": "Phi-4-mini",
@@ -699,9 +700,9 @@
           "output": 0.3,
           "features": "超轻量,手机/边缘设备可跑,延迟极低",
           "verified": true,
-          "aa": 6,
+          "aa": null,
           "ctx": 128000,
-          "note": "AA 6(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)"
+          "note": "★2026-12-27 AA 移除:原记 6 为旧口径;AA v5.1.1 当前量表无指数"
         },
         {
           "name": "Phi-4-reasoning-plus",
@@ -745,9 +746,9 @@
           "cachedInput": 0.3,
           "output": 27,
           "features": "深度推理旗舰,数学/代码/Agent 规划强,1M 上下文",
-          "note": "★2026-12-20 口径统一为高峰时段价(原记空闲时段价 ¥4.5/¥0.15/¥13.5,空闲时段半价);现版本 V4-Pro-0813;AA 53(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "★2026-12-20 口径统一为高峰时段价(原记空闲时段价 ¥4.5/¥0.15/¥13.5,空闲时段半价);现版本 V4-Pro-0813;★2026-12-27 AA 移除:原记 53 为旧口径;AA v5.1.1 当前量表无指数",
           "verified": true,
-          "aa": 53,
+          "aa": null,
           "swe": 80.6,
           "ctx": 1000000
         }
@@ -844,11 +845,11 @@
           "input": 8,
           "cachedInput": 2,
           "output": 28,
-          "aa": 32,
+          "aa": null,
           "ctx": 1000000,
           "verified": true,
           "features": "上代旗舰(被 GLM-5.4 取代):~7430 亿参数 MoE,恒开思考(low/high/max),最大输出 128K",
-          "note": "官方定价页确认;缓存存储限时免费;与 GLM-5.2 同价;AA 32(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "官方定价页确认;缓存存储限时免费;与 GLM-5.2 同价;★2026-12-27 AA 移除:原记 32 为旧口径;AA v5.1.1 标记为 deprecated(被 GLM-5.4 取代)、当前量表无指数",
           "released": "2026-08-18",
           "releasedSource": "AA 模型页"
         },
@@ -857,11 +858,11 @@
           "input": 0.8,
           "cachedInput": 0.23,
           "output": 2.8,
-          "aa": null,
+          "aa": 26,
           "ctx": 1000000,
           "verified": true,
           "features": "GLM-5 系列首个原生多模态(320B-A18B):文本/图片/视频/文件输入,极致低成本",
-          "note": "官方定价页确认;另有 FlashX ¥2/¥7、FlashX-Legal ¥2/¥7",
+          "note": "官方定价页确认;另有 FlashX ¥2/¥7、FlashX-Legal ¥2/¥7;AA 26(Intelligence Index v5.1.1,精确值 25.9,max 档)",
           "released": "2026-08-26",
           "releasedSource": "媒体报道"
         },
@@ -928,11 +929,11 @@
           "input": 2,
           "cachedInput": 0.2,
           "output": 8,
-          "aa": null,
+          "aa": 29,
           "ctx": 1000000,
           "verified": true,
           "features": "文心 5.5 系列轻量档:编程/Agent/知识工作/深度研究优化,1M 上下文,Apache 2.0 开源",
-          "note": "千帆官方定价页(2026-12-27 核对):高峰时段(8:00-22:00)¥2/¥0.2/¥8,闲时(22:00-8:00)¥1/¥0.1/¥4;Preview 版同价;★2026-12-27 口径统一为高峰时段价(原记 ¥1/¥0.1/¥4 是 11 月的活动价/现闲时价),与 DeepSeek 取法一致",
+          "note": "千帆官方定价页(2026-12-27 核对):高峰时段(8:00-22:00)¥2/¥0.2/¥8,闲时(22:00-8:00)¥1/¥0.1/¥4;Preview 版同价;★2026-12-27 口径统一为高峰时段价(原记 ¥1/¥0.1/¥4 是 11 月的活动价/现闲时价),与 DeepSeek 取法一致;AA 29(Intelligence Index v5.1.1,精确值 28.91)",
           "released": "2026-11-24",
           "releasedSource": "官方开源公告"
         },
@@ -1001,9 +1002,9 @@
           "cachedInput": 0.42,
           "output": 8.4,
           "features": "上一代旗舰(被 M4 取代),Agentic/长上下文强,标准档永久五折",
-          "note": "官方定价页已归入「历史模型」,仍可调用;标准档永久五折(原价 ¥4.2/¥16.8);>512K 输入档 ¥4.2/¥16.8;AA 45(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "官方定价页已归入「历史模型」,仍可调用;标准档永久五折(原价 ¥4.2/¥16.8);>512K 输入档 ¥4.2/¥16.8;★2026-12-27 AA 移除:原记 45 为旧口径;AA v5.1.1 标记为 deprecated(被 MiniMax-M4 取代)、当前量表无指数",
           "verified": true,
-          "aa": 45,
+          "aa": null,
           "ctx": 1000000,
           "released": "2026-06-01",
           "releasedSource": "官方发布记录"
@@ -1100,11 +1101,11 @@
           "input": 0.5,
           "cachedInput": 0.02,
           "output": 2,
-          "aa": null,
+          "aa": 22,
           "ctx": 1048576,
           "verified": true,
           "features": "混元低成本档(2026-12-24 官方页由 Hy4-flash 更名为 Hy4.1 flash):开放权重多模态推理模型,12B 激活参数(约旗舰的 1/4),1M 上下文,Function Calling/结构化输出",
-          "note": "TokenHub 官方价(页面 2026-12-24 更新):调用参数 hy4-flash 与价格未变,展示名改为 Hy4.1 flash;OpenRouter 2026-12-24 上线 tencent/hy4.1-flash",
+          "note": "TokenHub 官方价(页面 2026-12-24 更新):调用参数 hy4-flash 与价格未变,展示名改为 Hy4.1 flash;OpenRouter 2026-12-24 上线 tencent/hy4.1-flash;AA 22(Intelligence Index v5.1.1,精确值 22.25)",
           "released": "2026-11-16",
           "releasedSource": "腾讯云开发者文章/OpenRouter 厂商元数据",
           "aliases": [
@@ -1121,7 +1122,7 @@
           "output": 4,
           "aa": 42,
           "features": "上一代旗舰(被 Hy4 取代)",
-          "note": "腾讯云 TokenHub 官方价格(2026-12-18 更新),仍在售;AA 42(旧口径 v5.0.x,2026-12-27 未复核)——存疑:后继 Hy4 为 35",
+          "note": "腾讯云 TokenHub 官方价格(2026-12-18 更新),仍在售;AA 42(旧口径 v5.0.x,2026-12-27 未复核)——存疑:后继 Hy4 在 v5.1.1 下为 32",
           "verified": true,
           "ctx": 262144
         },
@@ -1205,9 +1206,9 @@
           "cachedInput": 0.04,
           "output": 8,
           "features": "美团旗舰,Agent/工具调用优化,缓存极便宜(¥0.04)",
-          "note": "限时折扣价;原价 ¥5/¥0.10/¥20;AA 34(旧口径 v5.0.x,2026-12-27 未复核:AA 页面暂不可达)",
+          "note": "限时折扣价;原价 ¥5/¥0.10/¥20;★2026-12-27 AA 移除:原记 34 为旧口径;AA v5.1.1 当前量表无指数",
           "verified": true,
-          "aa": 34,
+          "aa": null,
           "ctx": 1000000
         }
       ]
