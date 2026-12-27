@@ -425,6 +425,57 @@
       "retiredAt": "2026-12-20",
       "reason": "LongCat 官方更新日志:2026-05-29 起停止调用服务",
       "source": "https://longcat.chat/platform/docs/zh/change-log"
+    },
+    {
+      "vendor": "Meta",
+      "vendorId": "meta",
+      "name": "Llama 4 Scout",
+      "input": 0.15,
+      "cachedInput": null,
+      "output": 0.5,
+      "features": "开放权重,10M 超长上下文(MoE 架构),可自部署可控性强",
+      "note": "第三方低至 $0.08/$0.30",
+      "verified": true,
+      "aa": 10,
+      "ctx": 10000000,
+      "retireDate": null,
+      "retiredAt": "2026-12-27",
+      "reason": "Meta 官方按 token 计费的 API(Meta Model API)现仅提供 Muse 系列,不再提供 Llama 模型;Llama 4 已转为纯开放权重(dev.meta.ai/llama 只有下载与自部署),无官方托管 API 价格;第三方托管价约 $0.10/$0.30仍可用(OpenRouter)",
+      "source": "https://dev.meta.ai/docs/models"
+    },
+    {
+      "vendor": "Meta",
+      "vendorId": "meta",
+      "name": "Llama 4 Maverick",
+      "input": 0.22,
+      "cachedInput": null,
+      "output": 0.85,
+      "features": "开放权重旗舰级 MoE,通用能力强,生态托管平台最多",
+      "note": "常见第三方价 $0.20/$0.60",
+      "verified": true,
+      "aa": 14,
+      "ctx": 1000000,
+      "retireDate": null,
+      "retiredAt": "2026-12-27",
+      "reason": "Meta 官方按 token 计费的 API(Meta Model API)现仅提供 Muse 系列,不再提供 Llama 模型;Llama 4 已转为纯开放权重(dev.meta.ai/llama 只有下载与自部署),无官方托管 API 价格;第三方托管价约 $0.35/$1.00仍可用(OpenRouter)",
+      "source": "https://dev.meta.ai/docs/models"
+    },
+    {
+      "vendor": "Mistral",
+      "vendorId": "mistral",
+      "name": "Ministral 3B / NeMo",
+      "input": 0.04,
+      "cachedInput": null,
+      "output": 0.04,
+      "features": "端侧/边缘部署小模型,成本几乎可忽略",
+      "note": "开放权重;⚠AA 33 待重新核验:3B 小模型却高于 Qwen3.8 27B 的 20 和 GPT-6 Luna 的 28",
+      "verified": true,
+      "aa": 33,
+      "ctx": 260000,
+      "retireDate": "2026-07-31",
+      "retiredAt": "2026-12-27",
+      "reason": "Mistral 官方退役表(docs.mistral.ai/models):Mistral NeMo 2026-05-22 弃用、2026-07-31 退役(替代 Ministral 3 (8B));旧版 ministral-3b-2410 于 2025-12-31 退役(替代 Ministral 3 (3B));该行价格 $0.04 亦与官方 Ministral 3 (3B) $0.10 不符",
+      "source": "https://docs.mistral.ai/models"
     }
   ]
 }

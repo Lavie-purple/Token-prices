@@ -60,7 +60,8 @@ SOURCES = {
     "google": {"url": "https://ai.google.dev/gemini-api/docs/models.md", "family": r"gemini-[a-z0-9-]+",
                "offline_heading": "Previous models", "intl": True},
     "xai": {"url": "https://docs.grok.com/developers/models", "family": r"grok-\d", "intl": True},
-    "mistral": {"url": "https://docs.mistral.ai/getting-started/models/models", "family": r"mistral-", "intl": True},
+    "mistral": {"url": "https://docs.mistral.ai/models", "family": r"mistral-", "intl": True},
+    "meta": {"url": "https://dev.meta.ai/docs/pricing-rate-limits.md", "family": r"muse-[a-z]+-\d", "intl": True},
 }
 
 # 不做「页面上还在不在」检查的厂商(仍按 retireDate 判定)
@@ -68,7 +69,6 @@ NO_PRESENCE = {
     "hunyuan": "腾讯云文档为 JS 渲染,脚本抓不到价目表",
     "longcat": "文档站为 JS 渲染,脚本抓不到价目表",
     "lingyi": "已停服,无在售模型",
-    "meta": "开放权重模型,没有「下线」概念",
     "microsoft": "开放权重模型,没有「下线」概念",
 }
 
@@ -99,7 +99,10 @@ def page_text(src: dict) -> str:
 
         walk(json.loads(raw))
         raw = "\n".join(parts)
-    return html.unescape(re.sub(r"<[^>]+>", " ", raw)).lower()
+    # 只剔除真正的标签(以字母或 / 开头)以及注释/声明:Markdown 表格里的「< 200k prompt tokens」「<272K context length」
+    # 是正文,若按 <...> 一刀切会连同后面几行模型一起吞掉,造成「缺席」误判(2026-12-27 修复,OpenAI / xAI 受影响)
+    tags = r"<!--.*?-->|<![^>]*>|<\?[^>]*>|</?[a-zA-Z][^>]*>"
+    return html.unescape(re.sub(tags, " ", raw, flags=re.S)).lower()
 
 
 def offline_section(text: str, heading: str) -> str:
