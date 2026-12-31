@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30",
+  "checkedAt": "2026-12-31",
   "newModels": [],
   "errors": [
     {
@@ -31,8 +31,8 @@
       "error": "跳过:国际厂商需代理"
     },
     {
-      "vendor": "字节跳动",
-      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "vendor": "Kimi",
+      "error": "The read operation timed out"
     }
   ]
 }
