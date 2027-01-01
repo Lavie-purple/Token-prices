@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31",
+  "checkedAt": "2027-01-01",
   "newModels": [],
   "errors": [
     {
@@ -29,10 +29,6 @@
     {
       "vendor": "微软",
       "error": "跳过:国际厂商需代理"
-    },
-    {
-      "vendor": "Kimi",
-      "error": "The read operation timed out"
     }
   ]
 }
